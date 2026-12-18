@@ -51,6 +51,7 @@
   .li.bad .mark { color: #e74c3c; }
   .lq { font-size: 17px; }
   .la { font-size: 13px; color: #888; margin-top: 2px; line-height: 1.5; }
+  .kj { font-size: 13px; color: #aaa; }
   /* 사이드바 */
   nav button.menu { flex: 0 0 44px; font-size: 18px; }
   #side { position: fixed; top: 0; left: 0; bottom: 0; width: 270px; background: #fff; border-right: 1px solid #e4e1da; overflow-y: auto; transform: translateX(-100%); transition: transform .2s; z-index: 10; padding: 16px 12px 30px; }
@@ -927,6 +928,26 @@ const WORDS = parseLines(WORDS_TXT);
 // [일본어, (비움), 한글 발음, 뜻, 참고]
 const SENTENCES = parseLines(SENTENCES_TXT).map(([ja, ko, mean, note]) => [ja, '', ko, mean, note]);
 
+// 목록 보기용: 주제(# 줄)별로 묶기
+function groupLines(txt) {
+  const groups = [];
+  for (const l of txt.trim().split('\n')) {
+    if (l.startsWith('#')) groups.push({ name: l.slice(1).trim(), rows: [] });
+    else if (l) groups[groups.length - 1].rows.push(l.split('|'));
+  }
+  return groups;
+}
+const WORD_GROUPS = groupLines(WORDS_TXT);
+const SENT_GROUPS = groupLines(SENTENCES_TXT);
+function listHTML(groups, isSent) {
+  return `<div class="tip">${isSent ? '문장 ' + SENTENCES.length : '단어 ' + WORDS.length}개 · 누르면 발음이 나와요</div>` +
+    groups.map(g => `<h4>${g.name} (${g.rows.length})</h4><div class="list">` + g.rows.map(r => {
+      const [ja, kanji, ko, mean, note] = isSent ? [r[0], '', r[1], r[2], r[3]] : r;
+      return `<div class="li" onclick="speak('${ja}')"><div><div class="lq">${ja}${kanji ? ` <small class="kj">${kanji}</small>` : ''}</div>
+        <div class="la"><span class="ko">${ko}</span> · ${mean}${note ? `<br>${note}` : ''}</div></div></div>`;
+    }).join('') + `</div>`).join('');
+}
+
 // ── 발음 재생 (휴대폰에 일본어 음성이 있으면 재생) ──
 let jaVoice = null;
 function pickVoice() { jaVoice = speechSynthesis.getVoices().find(v => v.lang.replace('_','-').startsWith('ja')) || null; }
@@ -1079,7 +1100,8 @@ function setMode1(v) { s1.mode = v; render(); }
 
 // ── 2단계: 단어 발음 → 뜻 맞히기 ──
 function renderStage2() {
-  let html = seg([['quiz','테스트'],['list','단어장 보기']], s2.mode, 'setMode2');
+  let html = seg([['quiz','테스트'],['table','단어 목록'],['list','카드로 외우기']], s2.mode, 'setMode2');
+  if (s2.mode === 'table') { $app.innerHTML = html + listHTML(WORD_GROUPS, false); return; }
   if (s2.mode === 'list') { $app.innerHTML = html + cardHTML(s2); return; }
   if (s2.done) { $app.innerHTML = html + doneHTML(s2, 's2'); return; }
   if (!s2.q) newQ2();
@@ -1123,34 +1145,46 @@ function next2() {
 }
 function setMode2(v) { s2.mode = v; render(); }
 
-// ── 3단계: 문장 듣고 뜻 맞히기 ──
+// ── 3단계: 문장 발음 → 뜻 맞히기 ──
 function renderStage3() {
-  let html = seg([['quiz','테스트'],['list','문장 카드 보기']], s3.mode, 'setMode3');
+  let html = seg([['quiz','테스트'],['table','문장 목록'],['list','카드로 외우기']], s3.mode, 'setMode3');
+  if (s3.mode === 'table') { $app.innerHTML = html + listHTML(SENT_GROUPS, true); return; }
   if (s3.mode === 'list') { $app.innerHTML = html + cardHTML(s3); return; }
   if (s3.done) { $app.innerHTML = html + doneHTML(s3, 's3'); return; }
   if (!s3.q) newQ3();
   const q = s3.q, [ja, , ko, , note] = q.item;
-  html += `<div class="card"><div class="ja">${ja}</div>
-    <button class="play" onclick="speak('${ja}')">🔊 다시 듣기</button>` +
-    (q.picked !== null ? `<div class="ans"><span class="ko">${ko}</span>${note ? `<div class="note">${note}</div>` : ''}</div>`
-                       : `<div class="ask">무슨 뜻일까요?</div>`) +
-    `</div>` + choicesHTML(q, 'pick3', true);
+  html += `<div class="card"><div class="ja">${ja}</div>`;
+  if (q.step === 0) {
+    html += `<div class="ask">① 발음은?</div>`;
+    if (q.picked !== null) html += `<button class="play" onclick="speak('${ja}')">🔊 다시 듣기</button>`;
+  } else {
+    html += `<div class="ans"><span class="ko">${ko}</span></div>
+      <button class="play" onclick="speak('${ja}')">🔊 다시 듣기</button>` +
+      (q.picked !== null ? (note ? `<div class="note">${note}</div>` : '') : `<div class="ask">② 뜻은?</div>`);
+  }
+  html += `</div>` + choicesHTML(q, 'pick3', true);
   if (q.picked !== null)
-    html += `<div class="row"><button class="main" onclick="next3()">${s3.run.length >= TEST_LEN ? '결과 보기' : '다음 문장'}</button></div>`;
+    html += `<div class="row"><button class="main" onclick="${q.step === 0 ? 'toMeaning3()' : 'next3()'}">${
+      q.step === 0 ? '② 뜻 맞히기 →' : s3.run.length >= TEST_LEN ? '결과 보기' : '다음 문장'}</button></div>`;
   html += progressHTML(s3);
   $app.innerHTML = html;
 }
 function newQ3() {
   let item; do { item = rand(SENTENCES); } while (s3.q && item === s3.q.item);
-  s3.q = { item, picked: null, answer: item[3], choices: makeChoices(item[3], SENTENCES.map(s => s[3])) };
-  speak(item[0]);
+  s3.q = { item, step: 0, picked: null, answer: item[2], choices: makeChoices(item[2], SENTENCES.map(s => s[2])) };
+}
+function toMeaning3() {
+  const q = s3.q;
+  Object.assign(q, { step: 1, picked: null, answer: q.item[3], choices: makeChoices(q.item[3], SENTENCES.map(s => s[3])) });
+  render();
 }
 function pick3(i) {
   const q = s3.q;
   if (q.picked !== null) return;
   q.picked = i;
   const ok = q.choices[i] === q.answer;
-  s3.run.push({ q: q.item[0], mine: q.choices[i], ans: q.answer, ok });
+  s3.run.push({ q: `${q.item[0]} (${q.step === 0 ? '발음' : '뜻'})`, mine: q.choices[i], ans: q.answer, ok });
+  if (q.step === 0) speak(q.item[0]);
   render();
 }
 function next3() {

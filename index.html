@@ -1026,6 +1026,13 @@ function makeChoices(answer, candidates) {
   const others = [...new Set(shuffle([...candidates]))].filter(c => c !== answer).slice(0, 3);
   return shuffle([answer, ...others]);
 }
+// 발음 보기용: 띄어쓰기 수가 같고 글자 수가 비슷한 오답을 골라 길이로 정답을 알 수 없게
+function makeSimilarChoices(answer, candidates) {
+  const words = s => s.trim().split(/\s+/).length, len = s => s.replace(/\s/g, '').length;
+  const dist = c => Math.abs(words(c) - words(answer)) * 100 + Math.abs(len(c) - len(answer));
+  const pool = shuffle([...new Set(candidates)].filter(c => c !== answer)).sort((a, b) => dist(a) - dist(b));
+  return shuffle([answer, ...pool.slice(0, 3)]);
+}
 function choicesHTML(q, fn, oneCol) {
   return `<div class="choices ${oneCol ? 'one' : ''}">` + q.choices.map((c, i) => {
     let cls = '';
@@ -1084,7 +1091,7 @@ function newQ1() {
   let item; do { item = rand(ALL_KANA); } while (s1.q && item === s1.q.item);
   const kata = s1.script === 'k' || (s1.script === 'm' && Math.random() < 0.5);
   s1.q = { item, char: kata ? toKata(item.h) : item.h, answer: kanaLabel(item), picked: null,
-           choices: makeChoices(kanaLabel(item), ALL_KANA.map(kanaLabel)) };
+           choices: makeSimilarChoices(kanaLabel(item), ALL_KANA.map(kanaLabel)) };
 }
 function pick1(i) {
   const q = s1.q;
@@ -1129,7 +1136,7 @@ function renderStage2() {
 }
 function newQ2() {
   let item; do { item = rand(WORDS); } while (s2.q && item === s2.q.item);
-  s2.q = { item, step: 0, picked: null, answer: item[2], choices: makeChoices(item[2], WORDS.map(w => w[2])) };
+  s2.q = { item, step: 0, picked: null, answer: item[2], choices: makeSimilarChoices(item[2], WORDS.map(w => w[2])) };
 }
 function toMeaning() {
   const q = s2.q;
@@ -1177,7 +1184,7 @@ function renderStage3() {
 }
 function newQ3() {
   let item; do { item = rand(SENTENCES); } while (s3.q && item === s3.q.item);
-  s3.q = { item, step: 0, picked: null, answer: item[2], choices: makeChoices(item[2], SENTENCES.map(s => s[2])) };
+  s3.q = { item, step: 0, picked: null, answer: item[2], choices: makeSimilarChoices(item[2], SENTENCES.map(s => s[2])) };
 }
 function toMeaning3() {
   const q = s3.q;

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>일본어 기초</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f6f5f2; color: #222; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 14px 40px; }
+  nav { position: sticky; top: 0; background: #f6f5f2; display: flex; gap: 6px; padding: 12px 0; z-index: 2; }
+  nav button { flex: 1; padding: 11px 0; border: 0; border-radius: 10px; background: #e4e1da; font-size: 15px; font-weight: 600; color: #555; }
+  nav button.on { background: #c0392b; color: #fff; }
+  .seg { display: flex; gap: 6px; margin-bottom: 10px; }
+  .seg button { flex: 1; padding: 9px 0; border: 1px solid #ccc; border-radius: 8px; background: #fff; font-size: 14px; }
+  .seg button.on { border-color: #222; background: #222; color: #fff; }
+  h4 { margin: 18px 0 0; font-size: 13px; color: #777; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+  .cell { background: #fff; border-radius: 10px; padding: 8px 0; text-align: center; border: 1px solid #e4e1da; }
+  .cell b { display: block; font-size: 26px; font-weight: 500; }
+  .cell span { font-size: 12px; color: #888; }
+  .card { background: #fff; border-radius: 16px; padding: 28px 16px; text-align: center; margin-top: 14px; min-height: 200px; border: 1px solid #e4e1da; }
+  .big { font-size: 84px; line-height: 1.1; }
+  .ja { font-size: 30px; line-height: 1.5; word-break: keep-all; }
+  .sub { font-size: 15px; color: #999; margin-top: 6px; }
+  .ans { margin-top: 16px; font-size: 18px; line-height: 1.6; }
+  .ko { color: #c0392b; font-weight: 600; }
+  .note { font-size: 14px; color: #888; margin-top: 6px; }
+  .hint { color: #aaa; font-size: 14px; margin-top: 22px; }
+  .ask { font-size: 16px; font-weight: 600; margin-top: 16px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .choices.one { grid-template-columns: 1fr; }
+  .choices button { padding: 15px 6px; font-size: 17px; border: 1px solid #ccc; border-radius: 10px; background: #fff; word-break: keep-all; }
+  .choices button.right { background: #27ae60; border-color: #27ae60; color: #fff; }
+  .choices button.wrong { background: #e74c3c; border-color: #e74c3c; color: #fff; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  .row button { flex: 1; padding: 13px 0; font-size: 15px; border: 0; border-radius: 10px; background: #e4e1da; }
+  .row button.main { background: #222; color: #fff; }
+  .play { border: 0; background: #f1eee8; border-radius: 20px; padding: 8px 16px; font-size: 15px; margin-top: 12px; }
+  .score { text-align: center; color: #777; font-size: 14px; margin-top: 10px; }
+  .tip { font-size: 13px; color: #777; background: #fff; border-radius: 10px; padding: 10px 12px; margin-top: 14px; line-height: 1.6; border: 1px solid #e4e1da; }
+  /* 테스트 결과 */
+  .card.result { min-height: 0; padding: 20px 16px; }
+  .rtitle { font-size: 22px; font-weight: 700; margin-top: 8px; }
+  .rscore { font-size: 40px; font-weight: 700; color: #c0392b; margin-top: 4px; }
+  .rscore small { font-size: 18px; color: #999; font-weight: 500; }
+  .list { margin-top: 12px; background: #fff; border-radius: 12px; border: 1px solid #e4e1da; }
+  .li { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f0ede7; }
+  .li:last-child { border-bottom: 0; }
+  .li .mark { font-weight: 700; color: #27ae60; width: 16px; flex: none; }
+  .li.bad .mark { color: #e74c3c; }
+  .lq { font-size: 17px; }
+  .la { font-size: 13px; color: #888; margin-top: 2px; line-height: 1.5; }
+  /* 사이드바 */
+  nav button.menu { flex: 0 0 44px; font-size: 18px; }
+  #side { position: fixed; top: 0; left: 0; bottom: 0; width: 270px; background: #fff; border-right: 1px solid #e4e1da; overflow-y: auto; transform: translateX(-100%); transition: transform .2s; z-index: 10; padding: 16px 12px 30px; }
+  #dim { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 9; }
+  body.side-open #side { transform: none; }
+  body.side-open #dim { display: block; }
+  .side-h { font-weight: 700; font-size: 17px; margin: 4px 4px 12px; }
+  .side-item { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 10px 8px; border-radius: 8px; border-bottom: 1px solid #f0ede7; }
+  .side-item b { display: block; font-size: 15px; }
+  .side-item span { font-size: 13px; color: #888; }
+  .side-item.on { background: #fbe3e0; }
+  .side-empty, .side-warn { font-size: 13px; color: #999; line-height: 1.6; padding: 8px 4px; }
+  .side-warn { color: #c0392b; }
+  .side-clear { margin-top: 16px; width: 100%; padding: 10px 0; border: 1px solid #ddd; background: #fff; border-radius: 8px; color: #999; font-size: 13px; }
+  @media (min-width: 900px) {
+    #side { transform: none; }
+    .wrap { margin-left: max(290px, calc(50% - 260px)); }
+    nav button.menu { display: none; }
+    body.side-open #dim { display: none; }
+  }
+</style>
+</head>
+<body>
+<aside id="side"></aside>
+<div id="dim" onclick="toggleSide(false)"></div>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <div id="app"></div>
+</div>
+
+<script>
+// ── 가나 데이터: 글자 + 한글 발음 + 로마자 ──
+const KANA = {
+  '기본 (청음)': [
+    'あ아a い이i う우u え에e お오o', 'か카ka き키ki く쿠ku け케ke こ코ko',
+    'さ사sa し시shi す스su せ세se そ소so', 'た타ta ち치chi つ츠tsu て테te と토to',
+    'な나na に니ni ぬ누nu ね네ne の노no', 'は하ha ひ히hi ふ후fu へ헤he ほ호ho',
+    'ま마ma み미mi む무mu め메me も모mo', 'や야ya ゆ유yu よ요yo',
+    'ら라ra り리ri る루ru れ레re ろ로ro', 'わ와wa を오wo ん응n'
+  ],
+  '탁음 · 반탁음': [
+    'が가ga ぎ기gi ぐ구gu げ게ge ご고go', 'ざ자za じ지ji ず즈zu ぜ제ze ぞ조zo',
+    'だ다da ぢ지ji づ즈zu で데de ど도do', 'ば바ba び비bi ぶ부bu べ베be ぼ보bo',
+    'ぱ파pa ぴ피pi ぷ푸pu ぺ페pe ぽ포po'
+  ],
+  '요음 (작은 ゃゅょ)': [
+    'きゃ캬kya きゅ큐kyu きょ쿄kyo', 'しゃ샤sha しゅ슈shu しょ쇼sho', 'ちゃ챠cha ちゅ츄chu ちょ쵸cho',
+    'にゃ냐nya にゅ뉴nyu にょ뇨nyo', 'ひゃ햐hya ひゅ휴hyu ひょ효hyo', 'みゃ먀mya みゅ뮤myu みょ묘myo',
+    'りゃ랴rya りゅ류ryu りょ료ryo', 'ぎゃ갸gya ぎゅ규gyu ぎょ교gyo', 'じゃ자ja じゅ주ju じょ조jo',
+    'びゃ뱌bya びゅ뷰byu びょ뵤byo', 'ぴゃ퍄pya ぴゅ퓨pyu ぴょ표pyo'
+  ]
+};
+const ROWS = [];
+for (const [sec, lines] of Object.entries(KANA)) {
+  for (const line of lines) {
+    const items = line.split(' ').map(t => {
+      const m = t.match(/^([぀-ゟ]+)([가-힣]+)([a-z]+)$/);
+      return { h: m[1], ko: m[2], ro: m[3] };
+    });
+    ROWS.push({ sec, items });
+  }
+}
+const ALL_KANA = ROWS.flatMap(r => r.items);
+const toKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+
+// 한 줄에 하나: 일본어|한자|한글 발음|뜻   (# 줄은 주제 구분)
+const WORDS_TXT = `
+# 사람·가족
+わたし|私|와타시|나, 저
+あなた||아나타|당신
+かれ|彼|카레|그 (남자)
+かのじょ|彼女|카노조|그녀
+ひと|人|히토|사람
+おとこ|男|오토코|남자
+おんな|女|온나|여자
+こども|子供|코도모|아이
+おとな|大人|오토나|어른
+ともだち|友達|토모다치|친구
+かぞく|家族|카조쿠|가족
+ちち|父|치치|(나의) 아버지
+はは|母|하하|(나의) 어머니
+おとうさん|お父さん|오토-상|아버지 (남의 아버지·부를 때)
+おかあさん|お母さん|오카-상|어머니 (남의 어머니·부를 때)
+あに|兄|아니|(나의) 형, 오빠
+あね|姉|아네|(나의) 누나, 언니
+おとうと|弟|오토-토|남동생
+いもうと|妹|이모-토|여동생
+おにいさん|お兄さん|오니-상|형, 오빠 (부를 때)
+おねえさん|お姉さん|오네-상|누나, 언니 (부를 때)
+おじいさん||오지-상|할아버지
+おばあさん||오바-상|할머니
+おじさん||오지상|아저씨, 삼촌
+おばさん||오바상|아주머니, 이모
+むすこ|息子|무스코|아들
+むすめ|娘|무스메|딸
+おっと|夫|옷토|남편
+つま|妻|츠마|아내
+あかちゃん|赤ちゃん|아카챵|아기
+せんせい|先生|센세-|선생님
+がくせい|学生|가쿠세-|학생
+かいしゃいん|会社員|카이샤잉|회사원
+いしゃ|医者|이샤|의사
+けいさつかん|警察官|케-사츠캉|경찰관
+みなさん|皆さん|미나상|여러분
+だれ|誰|다레|누구
+# 몸
+あたま|頭|아타마|머리
+かお|顔|카오|얼굴
+め|目|메|눈 (신체)
+みみ|耳|미미|귀
+くち|口|쿠치|입
+て|手|테|손
+あし|足|아시|발, 다리
+からだ|体|카라다|몸
+かみのけ|髪の毛|카미노케|머리카락
+くび|首|쿠비|목
+せなか|背中|세나카|등
+おなか||오나카|배 (신체)
+ゆび|指|유비|손가락
+のど|喉|노도|목구멍
+こころ|心|코코로|마음
+こえ|声|코에|목소리
+# 음식
+ごはん|ご飯|고항|밥, 식사
+あさごはん|朝ご飯|아사고항|아침밥
+ひるごはん|昼ご飯|히루고항|점심밥
+ばんごはん|晩ご飯|방고항|저녁밥
+みず|水|미즈|물
+おちゃ|お茶|오챠|차 (마시는)
+おさけ|お酒|오사케|술
+ぎゅうにゅう|牛乳|규-뉴-|우유
+にく|肉|니쿠|고기
+さかな|魚|사카나|생선, 물고기
+やさい|野菜|야사이|채소
+くだもの|果物|쿠다모노|과일
+たまご|卵|타마고|달걀
+こめ|米|코메|쌀
+パン||팡|빵
+りんご||링고|사과
+みかん||미캉|귤
+いちご||이치고|딸기
+すし|寿司|스시|초밥
+てんぷら|天ぷら|템푸라|튀김
+おかし|お菓子|오카시|과자
+べんとう|弁当|벤토-|도시락
+しお|塩|시오|소금
+さとう|砂糖|사토-|설탕
+しょうゆ|醤油|쇼-유|간장
+みそしる|味噌汁|미소시루|된장국
+ぎゅうどん|牛丼|규-동|소고기덮밥
+やきにく|焼肉|야키니쿠|고기구이
+とりにく|鶏肉|토리니쿠|닭고기
+ぶたにく|豚肉|부타니쿠|돼지고기
+ぎゅうにく|牛肉|규-니쿠|소고기
+おにぎり||오니기리|주먹밥
+うどん||우동|우동
+そば||소바|메밀국수
+あじ|味|아지|맛
+りょうり|料理|료-리|요리
+たべもの|食べ物|타베모노|음식
+のみもの|飲み物|노미모노|음료
+カレー||카레-|카레
+ラーメン||라-멩|라멘
+コーヒー||코-히-|커피
+ジュース||쥬-스|주스
+ビール||비-루|맥주
+ワイン||와잉|와인
+ケーキ||케-키|케이크
+アイスクリーム||아이스쿠리-무|아이스크림
+チーズ||치-즈|치즈
+バナナ||바나나|바나나
+トマト||토마토|토마토
+サラダ||사라다|샐러드
+スープ||스-프|수프
+ハンバーガー||함바-가-|햄버거
+ピザ||피자|피자
+チョコレート||쵸코레-토|초콜릿
+メニュー||메뉴-|메뉴
+# 집·물건
+いえ|家|이에|집
+うち||우치|우리 집, 집안
+へや|部屋|헤야|방
+だいどころ|台所|다이도코로|부엌
+おふろ|お風呂|오후로|목욕탕, 욕조
+まど|窓|마도|창문
+いす|椅子|이스|의자
+つくえ|机|츠쿠에|책상
+れいぞうこ|冷蔵庫|레-조-코|냉장고
+でんき|電気|뎅키|전기, 불(조명)
+でんわ|電話|뎅와|전화
+けいたい|携帯|케-타이|휴대폰
+ほん|本|홍|책
+しんぶん|新聞|심붕|신문
+ざっし|雑誌|잣시|잡지
+かみ|紙|카미|종이
+えんぴつ|鉛筆|엠피츠|연필
+かばん|鞄|카방|가방
+かさ|傘|카사|우산
+とけい|時計|토케-|시계
+めがね|眼鏡|메가네|안경
+さいふ|財布|사이후|지갑
+かぎ|鍵|카기|열쇠
+くつ|靴|쿠츠|신발
+ふく|服|후쿠|옷
+ぼうし|帽子|보-시|모자
+くつした|靴下|쿠츠시타|양말
+はし|箸|하시|젓가락
+さら|皿|사라|접시
+おかね|お金|오카네|돈
+きって|切手|킷테|우표
+てがみ|手紙|테가미|편지
+しゃしん|写真|샤싱|사진
+にもつ|荷物|니모츠|짐
+はこ|箱|하코|상자
+くすり|薬|쿠스리|약
+せっけん|石鹸|섹켕|비누
+ふくろ|袋|후쿠로|봉투, 봉지
+もの|物|모노|물건
+ドア||도아|문
+テーブル||테-부루|테이블
+ベッド||벳도|침대
+テレビ||테레비|텔레비전
+スマホ||스마호|스마트폰
+パソコン||파소콩|컴퓨터
+カメラ||카메라|카메라
+ペン||펭|펜
+ノート||노-토|공책
+シャツ||샤츠|셔츠
+ズボン||즈봉|바지
+スカート||스카-토|치마
+スプーン||스푸-응|숟가락
+コップ||콥푸|컵
+タオル||타오루|수건
+カード||카-도|카드
+# 장소
+がっこう|学校|각코-|학교
+だいがく|大学|다이가쿠|대학교
+かいしゃ|会社|카이샤|회사
+びょういん|病院|뵤-잉|병원
+ぎんこう|銀行|깅코-|은행
+ゆうびんきょく|郵便局|유-빙쿄쿠|우체국
+えき|駅|에키|역
+くうこう|空港|쿠-코-|공항
+みせ|店|미세|가게
+こうえん|公園|코-엥|공원
+としょかん|図書館|토쇼캉|도서관
+えいがかん|映画館|에-가캉|영화관
+びじゅつかん|美術館|비쥬츠캉|미술관
+きっさてん|喫茶店|킷사텡|찻집
+きょうしつ|教室|쿄-시츠|교실
+じんじゃ|神社|진쟈|신사 (신을 모신 곳)
+おてら|お寺|오테라|절
+みち|道|미치|길
+まち|町|마치|마을, 동네
+くに|国|쿠니|나라
+にほん|日本|니홍|일본
+かんこく|韓国|캉코쿠|한국
+ちゅうごく|中国|츄-고쿠|중국
+とうきょう|東京|토-쿄-|도쿄
+いりぐち|入口|이리구치|입구
+でぐち|出口|데구치|출구
+うけつけ|受付|우케츠케|접수처
+にわ|庭|니와|마당, 정원
+やま|山|야마|산
+かわ|川|카와|강
+うみ|海|우미|바다
+しま|島|시마|섬
+そら|空|소라|하늘
+いけ|池|이케|연못
+デパート||데파-토|백화점
+スーパー||스-파-|슈퍼마켓
+コンビニ||콤비니|편의점
+レストラン||레스토랑|레스토랑
+ホテル||호테루|호텔
+トイレ||토이레|화장실
+アメリカ||아메리카|미국
+ソウル||소우루|서울
+# 교통
+くるま|車|쿠루마|자동차
+でんしゃ|電車|덴샤|전철
+ちかてつ|地下鉄|치카테츠|지하철
+ひこうき|飛行機|히코-키|비행기
+ふね|船|후네|배 (타는)
+じてんしゃ|自転車|지텐샤|자전거
+しんかんせん|新幹線|싱칸셍|신칸센 (고속열차)
+きっぷ|切符|킵푸|표, 승차권
+しんごう|信号|싱고-|신호등
+かど|角|카도|모퉁이
+ちず|地図|치즈|지도
+バス||바스|버스
+タクシー||타쿠시-|택시
+バスてい|バス停|바스테-|버스 정류장
+# 자연·날씨·동물
+てんき|天気|텡키|날씨
+あめ|雨|아메|비
+ゆき|雪|유키|눈 (내리는)
+かぜ|風|카제|바람
+くも|雲|쿠모|구름
+はれ|晴れ|하레|맑음
+くもり|曇り|쿠모리|흐림
+たいよう|太陽|타이요-|태양
+つき|月|츠키|달
+ほし|星|호시|별
+はな|花|하나|꽃
+き|木|키|나무
+くさ|草|쿠사|풀
+いし|石|이시|돌
+ねこ|猫|네코|고양이
+いぬ|犬|이누|개
+とり|鳥|토리|새
+うま|馬|우마|말 (동물)
+うし|牛|우시|소
+ぶた|豚|부타|돼지
+さる|猿|사루|원숭이
+くま|熊|쿠마|곰
+うさぎ||우사기|토끼
+ねずみ||네즈미|쥐
+むし|虫|무시|벌레
+どうぶつ|動物|도-부츠|동물
+はる|春|하루|봄
+なつ|夏|나츠|여름
+あき|秋|아키|가을
+ふゆ|冬|후유|겨울
+# 시간
+いま|今|이마|지금
+きょう|今日|쿄-|오늘
+あした|明日|아시타|내일
+きのう|昨日|키노-|어제
+あさって||아삿테|모레
+おととい||오토토이|그저께
+あさ|朝|아사|아침
+ひる|昼|히루|낮, 점심때
+よる|夜|요루|밤
+ゆうがた|夕方|유-가타|저녁 (해질녘)
+ごぜん|午前|고젱|오전
+ごご|午後|고고|오후
+まいにち|毎日|마이니치|매일
+まいあさ|毎朝|마이아사|매일 아침
+まいばん|毎晩|마이방|매일 밤
+こんしゅう|今週|콘슈-|이번 주
+せんしゅう|先週|센슈-|지난주
+らいしゅう|来週|라이슈-|다음 주
+こんげつ|今月|콩게츠|이번 달
+せんげつ|先月|셍게츠|지난달
+らいげつ|来月|라이게츠|다음 달
+ことし|今年|코토시|올해
+きょねん|去年|쿄넹|작년
+らいねん|来年|라이넹|내년
+じかん|時間|지캉|시간
+とき|時|토키|때
+あと|後|아토|나중, 뒤 (시간)
+まえ|前|마에|앞, 전
+にちようび|日曜日|니치요-비|일요일
+げつようび|月曜日|게츠요-비|월요일
+かようび|火曜日|카요-비|화요일
+すいようび|水曜日|스이요-비|수요일
+もくようび|木曜日|모쿠요-비|목요일
+きんようび|金曜日|킹요-비|금요일
+どようび|土曜日|도요-비|토요일
+やすみ|休み|야스미|휴일, 쉬는 시간
+なつやすみ|夏休み|나츠야스미|여름방학, 여름휴가
+たんじょうび|誕生日|탄죠-비|생일
+しゅうまつ|週末|슈-마츠|주말
+# 숫자·수량
+いち|一|이치|1 (일)
+に|二|니|2 (이)
+さん|三|상|3 (삼)
+よん|四|용|4 (사)
+ご|五|고|5 (오)
+ろく|六|로쿠|6 (육)
+なな|七|나나|7 (칠)
+はち|八|하치|8 (팔)
+きゅう|九|큐-|9 (구)
+じゅう|十|쥬-|10 (십)
+ひゃく|百|햐쿠|100 (백)
+せん|千|셍|1,000 (천)
+まん|万|망|10,000 (만)
+ひとつ|一つ|히토츠|한 개
+ふたつ|二つ|후타츠|두 개
+みっつ|三つ|밋츠|세 개
+よっつ|四つ|욧츠|네 개
+いつつ|五つ|이츠츠|다섯 개
+むっつ|六つ|뭇츠|여섯 개
+ななつ|七つ|나나츠|일곱 개
+やっつ|八つ|얏츠|여덟 개
+ここのつ|九つ|코코노츠|아홉 개
+とお|十|토-|열 개
+ひとり|一人|히토리|한 명, 혼자
+ふたり|二人|후타리|두 명
+いくつ||이쿠츠|몇 개, 몇 살
+いくら||이쿠라|얼마
+ぜんぶ|全部|젬부|전부
+はんぶん|半分|함붕|절반
+# 위치·지시어·의문사
+これ||코레|이것
+それ||소레|그것
+あれ||아레|저것
+どれ||도레|어느 것
+ここ||코코|여기
+そこ||소코|거기
+あそこ||아소코|저기
+どこ||도코|어디
+うえ|上|우에|위
+した|下|시타|아래
+なか|中|나카|안, 속
+そと|外|소토|밖
+みぎ|右|미기|오른쪽
+ひだり|左|히다리|왼쪽
+となり|隣|토나리|옆, 이웃
+ちかく|近く|치카쿠|근처
+うしろ|後ろ|우시로|뒤 (위치)
+よこ|横|요코|옆, 가로
+きた|北|키타|북쪽
+みなみ|南|미나미|남쪽
+ひがし|東|히가시|동쪽
+にし|西|니시|서쪽
+なに|何|나니|무엇
+いつ||이츠|언제
+どうして||도-시테|왜
+どう||도-|어떻게
+どんな||돈나|어떤
+# 공부·일·취미
+にほんご|日本語|니홍고|일본어
+かんこくご|韓国語|캉코쿠고|한국어
+えいご|英語|에-고|영어
+ことば|言葉|코토바|말, 단어
+もじ|文字|모지|글자
+かんじ|漢字|칸지|한자
+しつもん|質問|시츠몽|질문
+こたえ|答え|코타에|대답, 답
+しゅくだい|宿題|슈쿠다이|숙제
+しけん|試験|시켕|시험
+べんきょう|勉強|벵쿄-|공부
+じゅぎょう|授業|쥬교-|수업
+しごと|仕事|시고토|일, 직업
+かいぎ|会議|카이기|회의
+なまえ|名前|나마에|이름
+じゅうしょ|住所|쥬-쇼|주소
+でんわばんごう|電話番号|뎅와방고-|전화번호
+しゅみ|趣味|슈미|취미
+えいが|映画|에-가|영화
+おんがく|音楽|옹가쿠|음악
+うた|歌|우타|노래
+え|絵|에|그림
+やきゅう|野球|야큐-|야구
+りょこう|旅行|료코-|여행
+かいもの|買い物|카이모노|쇼핑, 장보기
+さんぽ|散歩|삼포|산책
+いろ|色|이로|색
+あか|赤|아카|빨강
+あお|青|아오|파랑
+しろ|白|시로|하양
+くろ|黒|쿠로|검정
+きいろ|黄色|키-로|노랑
+みどり|緑|미도리|초록
+びょうき|病気|뵤-키|병
+スポーツ||스포-츠|스포츠
+サッカー||삭카-|축구
+ゲーム||게-무|게임
+ピアノ||피아노|피아노
+# 동사
+たべる|食べる|타베루|먹다
+のむ|飲む|노무|마시다
+いく|行く|이쿠|가다
+くる|来る|쿠루|오다
+かえる|帰る|카에루|돌아가다, 돌아오다
+みる|見る|미루|보다
+きく|聞く|키쿠|듣다, 묻다
+はなす|話す|하나스|이야기하다
+いう|言う|이우|말하다
+よむ|読む|요무|읽다
+かく|書く|카쿠|쓰다 (글을)
+かう|買う|카우|사다
+うる|売る|우루|팔다
+する||스루|하다
+ある||아루|있다 (사물)
+いる||이루|있다 (사람·동물)
+ねる|寝る|네루|자다
+おきる|起きる|오키루|일어나다
+あう|会う|아우|만나다
+まつ|待つ|마츠|기다리다
+わかる|分かる|와카루|이해하다, 알다
+しる|知る|시루|(정보를) 알다
+おもう|思う|오모우|생각하다
+つくる|作る|츠쿠루|만들다
+つかう|使う|츠카우|사용하다
+あるく|歩く|아루쿠|걷다
+はしる|走る|하시루|달리다
+およぐ|泳ぐ|오요구|헤엄치다
+あそぶ|遊ぶ|아소부|놀다
+はたらく|働く|하타라쿠|일하다
+やすむ|休む|야스무|쉬다
+すむ|住む|스무|살다 (거주)
+のる|乗る|노루|타다
+おりる|降りる|오리루|내리다 (차에서)
+はいる|入る|하이루|들어가다
+でる|出る|데루|나가다
+あける|開ける|아케루|열다
+しめる|閉める|시메루|닫다
+つける||츠케루|켜다
+けす|消す|케스|끄다
+もつ|持つ|모츠|들다, 가지다
+おく|置く|오쿠|두다
+とる|取る|토루|잡다, 집다
+あげる||아게루|(남에게) 주다
+もらう||모라우|받다
+くれる||쿠레루|(나에게) 주다
+かす|貸す|카스|빌려주다
+かりる|借りる|카리루|빌리다
+かえす|返す|카에스|돌려주다
+おしえる|教える|오시에루|가르치다
+ならう|習う|나라우|배우다
+わすれる|忘れる|와스레루|잊다
+おぼえる|覚える|오보에루|외우다, 기억하다
+すわる|座る|스와루|앉다
+たつ|立つ|타츠|서다
+あらう|洗う|아라우|씻다
+きる|着る|키루|입다 (상의)
+はく||하쿠|신다, 입다 (하의)
+ぬぐ|脱ぐ|누구|벗다
+うたう|歌う|우타우|노래하다
+おわる|終わる|오와루|끝나다
+はじまる|始まる|하지마루|시작되다
+とまる|止まる|토마루|멈추다
+まがる|曲がる|마가루|돌다, 꺾다
+わたる|渡る|와타루|건너다
+よぶ|呼ぶ|요부|부르다
+なく|泣く|나쿠|울다
+わらう|笑う|와라우|웃다
+いそぐ|急ぐ|이소구|서두르다
+おくる|送る|오쿠루|보내다
+てつだう|手伝う|테츠다우|돕다
+さがす|探す|사가스|찾다
+みせる|見せる|미세루|보여주다
+こたえる|答える|코타에루|대답하다
+たのむ|頼む|타노무|부탁하다
+はらう|払う|하라우|지불하다
+とぶ|飛ぶ|토부|날다
+ふる|降る|후루|(비·눈이) 내리다
+できる||데키루|할 수 있다
+# い형용사
+おおきい|大きい|오-키-|크다
+ちいさい|小さい|치-사이|작다
+たかい|高い|타카이|비싸다, 높다
+やすい|安い|야스이|싸다
+ひくい|低い|히쿠이|낮다
+あたらしい|新しい|아타라시-|새롭다
+ふるい|古い|후루이|낡다, 오래되다
+いい||이-|좋다
+わるい|悪い|와루이|나쁘다
+おいしい||오이시-|맛있다
+まずい||마즈이|맛없다
+あつい|暑い|아츠이|덥다
+さむい|寒い|사무이|춥다
+あたたかい|暖かい|아타타카이|따뜻하다
+すずしい|涼しい|스즈시-|시원하다
+つめたい|冷たい|츠메타이|차갑다
+ながい|長い|나가이|길다
+みじかい|短い|미지카이|짧다
+おもい|重い|오모이|무겁다
+かるい|軽い|카루이|가볍다
+はやい|速い|하야이|빠르다
+おそい|遅い|오소이|느리다, 늦다
+ちかい|近い|치카이|가깝다
+とおい|遠い|토-이|멀다
+おおい|多い|오-이|많다
+すくない|少ない|스쿠나이|적다
+ひろい|広い|히로이|넓다
+せまい|狭い|세마이|좁다
+あかるい|明るい|아카루이|밝다
+くらい|暗い|쿠라이|어둡다
+むずかしい|難しい|무즈카시-|어렵다
+やさしい|易しい|야사시-|쉽다
+たのしい|楽しい|타노시-|즐겁다
+おもしろい|面白い|오모시로이|재미있다
+つまらない||츠마라나이|재미없다
+いそがしい|忙しい|이소가시-|바쁘다
+いたい|痛い|이타이|아프다
+かわいい||카와이-|귀엽다
+うれしい|嬉しい|우레시-|기쁘다
+かなしい|悲しい|카나시-|슬프다
+あまい|甘い|아마이|달다
+からい|辛い|카라이|맵다
+わかい|若い|와카이|젊다
+つよい|強い|츠요이|강하다
+よわい|弱い|요와이|약하다
+ねむい|眠い|네무이|졸리다
+# な형용사
+きれい||키레-|예쁘다, 깨끗하다
+しずか|静か|시즈카|조용하다
+にぎやか||니기야카|번화하다, 북적이다
+げんき|元気|겡키|건강하다, 활기차다
+ゆうめい|有名|유-메-|유명하다
+しんせつ|親切|신세츠|친절하다
+すき|好き|스키|좋아하다
+きらい|嫌い|키라이|싫어하다
+じょうず|上手|죠-즈|잘하다, 능숙하다
+へた|下手|헤타|서투르다
+べんり|便利|벤리|편리하다
+たいへん|大変|타이헹|힘들다, 큰일이다
+だいじょうぶ|大丈夫|다이죠-부|괜찮다
+かんたん|簡単|칸탕|간단하다
+ひま|暇|히마|한가하다
+# 부사·기타
+とても||토테모|매우
+すこし|少し|스코시|조금
+たくさん||탁상|많이
+もっと||못토|더
+いつも||이츠모|항상
+よく||요쿠|자주, 잘
+ときどき|時々|토키도키|가끔
+まだ||마다|아직
+もう||모-|이미, 벌써
+すぐ||스구|곧, 바로
+ちょっと||춋토|잠깐, 약간
+いっしょに|一緒に|잇쇼니|함께
+ひとりで|一人で|히토리데|혼자서
+はい||하이|네
+いいえ||이-에|아니요
+ほんとう|本当|혼토-|정말, 진짜
+ゆっくり||육쿠리|천천히
+ぜんぜん|全然|젠젠|전혀
+だんだん||단당|점점
+たぶん||타붕|아마
+はじめて|初めて|하지메테|처음으로
+また||마타|또
+でも||데모|하지만
+そして||소시테|그리고
+だから||다카라|그래서
+`;
+
+// 한 줄에 하나: 일본어|한글 발음|뜻|참고(있으면)
+const SENTENCES_TXT = `
+# 인사
+おはようございます。|오하요- 고자이마스|안녕하세요 (아침)
+おはよう。|오하요-|안녕 (아침, 친구끼리)
+こんにちは。|콘니치와|안녕하세요 (낮)|끝의 は는 "와"로 읽어요
+こんばんは。|콤방와|안녕하세요 (저녁)|끝의 は는 "와"로 읽어요
+おやすみなさい。|오야스미나사이|안녕히 주무세요
+さようなら。|사요-나라|안녕히 가세요
+じゃあ、また。|쟈- 마타|그럼 또 봐
+また あした。|마타 아시타|내일 또 봐요
+ありがとうございます。|아리가토- 고자이마스|감사합니다
+どうも ありがとう。|도-모 아리가토-|정말 고마워요
+どういたしまして。|도-이타시마시테|천만에요
+すみません。|스미마셍|죄송합니다 / 저기요
+ごめんなさい。|고멘나사이|미안해요
+だいじょうぶです。|다이죠-부데스|괜찮습니다
+いただきます。|이타다키마스|잘 먹겠습니다
+ごちそうさまでした。|고치소-사마데시타|잘 먹었습니다
+いってきます。|잇테키마스|다녀오겠습니다
+いってらっしゃい。|잇테랏샤이|다녀오세요
+ただいま。|타다이마|다녀왔습니다
+おかえりなさい。|오카에리나사이|어서 와요 (돌아온 사람에게)
+おげんきですか。|오겡키데스카|잘 지내세요?
+はい、げんきです。|하이, 겡키데스|네, 잘 지내요
+おめでとうございます。|오메데토- 고자이마스|축하합니다
+おつかれさまでした。|오츠카레사마데시타|수고하셨습니다
+ひさしぶりですね。|히사시부리데스네|오랜만이네요
+いらっしゃいませ。|이랏샤이마세|어서 오세요 (가게에서)
+よろしく おねがいします。|요로시쿠 오네가이시마스|잘 부탁드립니다
+しつれいします。|시츠레- 시마스|실례하겠습니다
+# 자기소개
+はじめまして。|하지메마시테|처음 뵙겠습니다
+わたしは キムです。|와타시와 키무데스|저는 김입니다|조사 は(~은/는)는 "와"로 읽어요
+わたしは かんこくじんです。|와타시와 캉코쿠진데스|저는 한국인입니다
+ソウルから きました。|소우루카라 키마시타|서울에서 왔습니다
+わたしは かいしゃいんです。|와타시와 카이샤잉데스|저는 회사원입니다
+わたしは がくせいでは ありません。|와타시와 가쿠세-데와 아리마셍|저는 학생이 아닙니다|では는 "데와"로 읽어요
+おなまえは なんですか。|오나마에와 난데스카|이름이 무엇입니까?
+しゅみは なんですか。|슈미와 난데스카|취미가 무엇입니까?
+しゅみは りょこうです。|슈미와 료코-데스|취미는 여행입니다
+にほんごを べんきょうして います。|니홍고오 벵쿄- 시테 이마스|일본어를 공부하고 있습니다|~ています는 "~하고 있습니다"
+にほんごが すこし わかります。|니홍고가 스코시 와카리마스|일본어를 조금 압니다
+にほんごは まだ へたです。|니홍고와 마다 헤타데스|일본어는 아직 서툽니다
+かぞくは よにんです。|카조쿠와 요닌데스|가족은 4명입니다
+おしごとは なんですか。|오시고토와 난데스카|무슨 일을 하세요?
+なんさいですか。|난사이데스카|몇 살입니까?
+にじゅうごさいです。|니쥬-고사이데스|25살입니다
+どこに すんで いますか。|도코니 슨데 이마스카|어디에 살고 있습니까?
+ソウルに すんで います。|소우루니 슨데 이마스|서울에 살고 있습니다
+# 지시어·기본 문형
+これは なんですか。|코레와 난데스카|이것은 무엇입니까?|か를 붙이면 질문이 돼요
+これは ほんです。|코레와 혼데스|이것은 책입니다
+それは わたしの かさです。|소레와 와타시노 카사데스|그것은 제 우산입니다|の는 "~의"
+あれは なんですか。|아레와 난데스카|저것은 무엇입니까?
+これは だれの かばんですか。|코레와 다레노 카방데스카|이것은 누구의 가방입니까?
+ここは どこですか。|코코와 도코데스카|여기는 어디입니까?
+あれは ふじさんです。|아레와 후지산데스|저것은 후지산입니다
+この ペンは いくらですか。|코노 펭와 이쿠라데스카|이 펜은 얼마입니까?
+その ひとは だれですか。|소노 히토와 다레데스카|그 사람은 누구입니까?
+ねこが います。|네코가 이마스|고양이가 있습니다|사람·동물은 います
+つくえの うえに ほんが あります。|츠쿠에노 우에니 홍가 아리마스|책상 위에 책이 있습니다|물건은 あります
+へやに だれも いません。|헤야니 다레모 이마셍|방에 아무도 없습니다
+# 쇼핑
+いくらですか。|이쿠라데스카|얼마입니까?
+これを ください。|코레오 쿠다사이|이것을 주세요|조사 を(~을/를)는 "오"로 읽어요
+これを ふたつ ください。|코레오 후타츠 쿠다사이|이것을 두 개 주세요
+ちょっと たかいですね。|춋토 타카이데스네|좀 비싸네요
+もっと やすいのは ありますか。|못토 야스이노와 아리마스카|더 싼 것은 있습니까?
+みて いるだけです。|미테 이루다케데스|그냥 구경하는 중이에요
+これは なんえんですか。|코레와 낭엔데스카|이것은 몇 엔입니까?
+せんえんです。|셍엔데스|천 엔입니다
+カードで いいですか。|카-도데 이-데스카|카드로 돼요?
+ふくろは いりません。|후쿠로와 이리마셍|봉투는 필요 없습니다
+しちゃくしても いいですか。|시챠쿠시테모 이-데스카|입어 봐도 될까요?|~てもいいですか는 "~해도 될까요?"
+もっと おおきいのは ありますか。|못토 오-키-노와 아리마스카|더 큰 것은 있습니까?
+ほかの いろは ありますか。|호카노 이로와 아리마스카|다른 색은 있습니까?
+これに します。|코레니 시마스|이걸로 할게요
+レシートを ください。|레시-토오 쿠다사이|영수증 주세요
+# 식당
+メニューを ください。|메뉴-오 쿠다사이|메뉴판 주세요
+みずを ください。|미즈오 쿠다사이|물 주세요
+なにに しますか。|나니니 시마스카|무엇으로 하시겠어요?
+ラーメンを ひとつ おねがいします。|라-멩오 히토츠 오네가이시마스|라멘 하나 부탁합니다
+おすすめは なんですか。|오스스메와 난데스카|추천 메뉴는 무엇입니까?
+これは からいですか。|코레와 카라이데스카|이것은 맵습니까?
+とても おいしいです。|토테모 오이시-데스|아주 맛있습니다
+おいしいです。|오이시-데스|맛있습니다
+おかいけい おねがいします。|오카이케- 오네가이시마스|계산 부탁합니다
+ふたりです。|후타리데스|두 명입니다
+なんめいさまですか。|남메-사마데스카|몇 분이세요?
+コーヒーを のみます。|코-히-오 노미마스|커피를 마십니다
+おさけは のみません。|오사케와 노미마셍|술은 마시지 않습니다|~ません은 "~하지 않습니다"
+にくが すきです。|니쿠가 스키데스|고기를 좋아합니다|好き 앞에는 を 대신 が를 써요
+さかなは きらいです。|사카나와 키라이데스|생선은 싫어합니다
+おなかが すきました。|오나카가 스키마시타|배가 고픕니다
+のどが かわきました。|노도가 카와키마시타|목이 마릅니다
+おなかが いっぱいです。|오나카가 잇파이데스|배가 부릅니다
+もう ひとつ ください。|모- 히토츠 쿠다사이|하나 더 주세요
+いっしょに たべませんか。|잇쇼니 타베마셍카|같이 먹지 않을래요?
+# 길·교통
+トイレは どこですか。|토이레와 도코데스카|화장실은 어디입니까?
+えきは どこですか。|에키와 도코데스카|역은 어디입니까?
+みちに まよいました。|미치니 마요이마시타|길을 잃었습니다
+まっすぐ いって ください。|맛스구 잇테 쿠다사이|똑바로 가세요
+みぎに まがって ください。|미기니 마갓테 쿠다사이|오른쪽으로 도세요
+ひだりに まがって ください。|히다리니 마갓테 쿠다사이|왼쪽으로 도세요
+ここから とおいですか。|코코카라 토-이데스카|여기서 멉니까?
+あるいて じゅっぷんです。|아루이테 쥽푼데스|걸어서 10분입니다
+えきまで おねがいします。|에키마데 오네가이시마스|역까지 부탁합니다 (택시)
+この でんしゃは とうきょうに いきますか。|코노 덴샤와 토-쿄-니 이키마스카|이 전철은 도쿄에 갑니까?
+きっぷは どこで かいますか。|킵푸와 도코데 카이마스카|표는 어디서 삽니까?
+つぎの えきで おります。|츠기노 에키데 오리마스|다음 역에서 내립니다
+バスで いきます。|바스데 이키마스|버스로 갑니다
+くるまで きました。|쿠루마데 키마시타|차로 왔습니다
+ちかくに コンビニは ありますか。|치카쿠니 콤비니와 아리마스카|근처에 편의점이 있습니까?
+ちずを かいて ください。|치즈오 카이테 쿠다사이|지도를 그려 주세요
+ここで とめて ください。|코코데 토메테 쿠다사이|여기서 세워 주세요
+どのくらい かかりますか。|도노쿠라이 카카리마스카|얼마나 걸립니까?
+# 호텔·여행
+よやくして あります。|요야쿠시테 아리마스|예약해 두었습니다
+チェックインを おねがいします。|첵쿠잉오 오네가이시마스|체크인 부탁합니다
+へやの かぎを ください。|헤야노 카기오 쿠다사이|방 열쇠를 주세요
+にもつを あずけても いいですか。|니모츠오 아즈케테모 이-데스카|짐을 맡겨도 될까요?
+しゃしんを とっても いいですか。|샤싱오 톳테모 이-데스카|사진을 찍어도 될까요?
+しゃしんを とって ください。|샤싱오 톳테 쿠다사이|사진을 찍어 주세요|~てください는 "~해 주세요"
+にほんは はじめてです。|니홍와 하지메테데스|일본은 처음입니다
+りょこうで きました。|료코-데 키마시타|여행으로 왔습니다
+きょうとに いきたいです。|쿄-토니 이키타이데스|교토에 가고 싶습니다|~たい는 "~하고 싶다"
+うみが みたいです。|우미가 미타이데스|바다가 보고 싶습니다
+# 시간·날씨
+いま なんじですか。|이마 난지데스카|지금 몇 시입니까?
+さんじです。|산지데스|3시입니다
+きょうは なんようびですか。|쿄-와 난요-비데스카|오늘은 무슨 요일입니까?
+きょうは きんようびです。|쿄-와 킹요-비데스|오늘은 금요일입니다
+たんじょうびは いつですか。|탄죠-비와 이츠데스카|생일은 언제입니까?
+しちじに おきます。|시치지니 오키마스|7시에 일어납니다
+じゅうにじに ねます。|쥬-니지니 네마스|12시에 잡니다
+まいにち いそがしいです。|마이니치 이소가시-데스|매일 바쁩니다
+あした ひまですか。|아시타 히마데스카|내일 한가합니까?
+しゅうまつは なにを しますか。|슈-마츠와 나니오 시마스카|주말에는 무엇을 합니까?
+きょうは いい てんきですね。|쿄-와 이- 텡키데스네|오늘은 날씨가 좋네요
+きょうは さむいですね。|쿄-와 사무이데스네|오늘은 춥네요
+あめが ふって います。|아메가 훗테 이마스|비가 오고 있습니다
+あしたは ゆきが ふります。|아시타와 유키가 후리마스|내일은 눈이 옵니다
+なつは あついです。|나츠와 아츠이데스|여름은 덥습니다
+はるが いちばん すきです。|하루가 이치반 스키데스|봄을 제일 좋아합니다
+# 일상
+まいあさ コーヒーを のみます。|마이아사 코-히-오 노미마스|매일 아침 커피를 마십니다
+あさごはんを たべました。|아사고항오 타베마시타|아침밥을 먹었습니다|~ました는 과거형
+ひるごはんは まだ たべて いません。|히루고항와 마다 타베테 이마셍|점심은 아직 안 먹었습니다
+かいしゃに いきます。|카이샤니 이키마스|회사에 갑니다
+うちに かえります。|우치니 카에리마스|집에 돌아갑니다
+ともだちに あいます。|토모다치니 아이마스|친구를 만납니다|"~를 만나다"는 に를 써요
+えいがを みました。|에-가오 미마시타|영화를 봤습니다
+おんがくを ききます。|옹가쿠오 키키마스|음악을 듣습니다
+ほんを よみます。|홍오 요미마스|책을 읽습니다
+てがみを かきます。|테가미오 카키마스|편지를 씁니다
+にほんごを はなします。|니홍고오 하나시마스|일본어를 말합니다
+へやを そうじします。|헤야오 소-지 시마스|방을 청소합니다
+シャワーを あびます。|샤와-오 아비마스|샤워를 합니다
+はを みがきます。|하오 미가키마스|이를 닦습니다
+でんしゃに のります。|덴샤니 노리마스|전철을 탑니다|"~를 타다"는 に를 써요
+こうえんを さんぽします。|코-엥오 삼포 시마스|공원을 산책합니다
+ともだちと あそびます。|토모다치토 아소비마스|친구와 놉니다
+いえで やすみます。|이에데 야스미마스|집에서 쉽니다
+ひとりで すんで います。|히토리데 슨데 이마스|혼자 살고 있습니다
+りょうりを つくります。|료-리오 츠쿠리마스|요리를 만듭니다
+でんわを かけます。|뎅와오 카케마스|전화를 겁니다
+メールを おくります。|메-루오 오쿠리마스|메일을 보냅니다
+まどを あけても いいですか。|마도오 아케테모 이-데스카|창문을 열어도 될까요?
+でんきを けして ください。|뎅키오 케시테 쿠다사이|불을 꺼 주세요
+ドアを しめて ください。|도아오 시메테 쿠다사이|문을 닫아 주세요
+ここに すわって ください。|코코니 스왓테 쿠다사이|여기에 앉으세요
+ちょっと まって ください。|춋토 맛테 쿠다사이|잠깐 기다려 주세요
+# 소통·부탁
+わかりません。|와카리마셍|모르겠습니다
+わかりました。|와카리마시타|알겠습니다
+もう いちど おねがいします。|모- 이치도 오네가이시마스|한 번 더 부탁합니다
+ゆっくり はなして ください。|육쿠리 하나시테 쿠다사이|천천히 말해 주세요
+これは にほんごで なんですか。|코레와 니홍고데 난데스카|이건 일본어로 뭐예요?
+かいて ください。|카이테 쿠다사이|써 주세요
+えいごが はなせますか。|에-고가 하나세마스카|영어를 할 수 있습니까?
+たすけて ください。|타스케테 쿠다사이|도와주세요
+てつだいましょうか。|테츠다이마쇼-카|도와드릴까요?
+ちょっと いいですか。|춋토 이-데스카|잠깐 괜찮으세요?
+しつもんが あります。|시츠몽가 아리마스|질문이 있습니다
+そうですね。|소-데스네|그렇네요
+そうですか。|소-데스카|그렇군요
+ほんとうですか。|혼토-데스카|정말입니까?
+いいですね。|이-데스네|좋네요
+だめです。|다메데스|안 됩니다
+いいえ、けっこうです。|이-에, 켁코-데스|아니요, 됐습니다 (사양할 때)
+いっしょに いきましょう。|잇쇼니 이키마쇼-|같이 갑시다|~ましょう는 "~합시다"
+すこし やすみましょう。|스코시 야스미마쇼-|조금 쉽시다
+# 감정·상태
+うれしいです。|우레시-데스|기쁩니다
+たのしかったです。|타노시캇타데스|즐거웠습니다|~かった는 い형용사의 과거형
+つかれました。|츠카레마시타|피곤합니다
+ねむいです。|네무이데스|졸립니다
+あたまが いたいです。|아타마가 이타이데스|머리가 아픕니다
+おなかが いたいです。|오나카가 이타이데스|배가 아픕니다
+びょういんは どこですか。|뵤-잉와 도코데스카|병원은 어디입니까?
+くすりを ください。|쿠스리오 쿠다사이|약을 주세요
+きぶんが わるいです。|키붕가 와루이데스|몸이 안 좋습니다
+だいすきです。|다이스키데스|정말 좋아합니다
+すごいですね。|스고이데스네|대단하네요
+かわいいですね。|카와이-데스네|귀엽네요
+この へやは ひろいです。|코노 헤야와 히로이데스|이 방은 넓습니다
+にほんごは むずかしいです。|니홍고와 무즈카시-데스|일본어는 어렵습니다
+にほんごは おもしろいです。|니홍고와 오모시로이데스|일본어는 재미있습니다
+この まちは しずかです。|코노 마치와 시즈카데스|이 동네는 조용합니다
+とうきょうは にぎやかです。|토-쿄-와 니기야카데스|도쿄는 번화합니다
+かれは しんせつです。|카레와 신세츠데스|그는 친절합니다
+きのうは いそがしかったです。|키노-와 이소가시캇타데스|어제는 바빴습니다
+あまり おいしくないです。|아마리 오이시쿠나이데스|별로 맛있지 않습니다|~くない는 い형용사의 부정형
+すしが たべたいです。|스시가 타베타이데스|초밥을 먹고 싶습니다
+にほんに いきたいです。|니홍니 이키타이데스|일본에 가고 싶습니다
+なにも したく ないです。|나니모 시타쿠 나이데스|아무것도 하고 싶지 않습니다
+うたが じょうずですね。|우타가 죠-즈데스네|노래를 잘하네요
+りょうりが へたです。|료-리가 헤타데스|요리를 못합니다
+ピアノが ひけます。|피아노가 히케마스|피아노를 칠 수 있습니다
+およげません。|오요게마셍|수영을 못합니다
+# 묻기
+なにを たべますか。|나니오 타베마스카|무엇을 먹습니까?
+どこへ いきますか。|도코에 이키마스카|어디에 갑니까?|방향 조사 へ는 "에"로 읽어요
+だれと いきますか。|다레토 이키마스카|누구와 갑니까?
+いつ きましたか。|이츠 키마시타카|언제 왔습니까?
+どうしてですか。|도-시테데스카|왜요?
+どうですか。|도-데스카|어떻습니까?
+どんな たべものが すきですか。|돈나 타베모노가 스키데스카|어떤 음식을 좋아합니까?
+なんじに あいますか。|난지니 아이마스카|몇 시에 만납니까?
+なんで きましたか。|난데 키마시타카|무엇을 타고 왔습니까?
+これは どう つかいますか。|코레와 도- 츠카이마스카|이것은 어떻게 씁니까?
+これ、なんて よみますか。|코레, 난테 요미마스카|이거 어떻게 읽어요?
+テレビを みても いいですか。|테레비오 미테모 이-데스카|텔레비전을 봐도 됩니까?
+たばこを すわないで ください。|타바코오 스와나이데 쿠다사이|담배를 피우지 마세요|~ないでください는 "~하지 마세요"
+`;
+
+const parseLines = txt => txt.trim().split('\n').filter(l => l && !l.startsWith('#')).map(l => l.split('|'));
+// [일본어, 한자, 한글 발음, 뜻]
+const WORDS = parseLines(WORDS_TXT);
+// [일본어, (비움), 한글 발음, 뜻, 참고]
+const SENTENCES = parseLines(SENTENCES_TXT).map(([ja, ko, mean, note]) => [ja, '', ko, mean, note]);
+
+// ── 발음 재생 (휴대폰에 일본어 음성이 있으면 재생) ──
+let jaVoice = null;
+function pickVoice() { jaVoice = speechSynthesis.getVoices().find(v => v.lang.replace('_','-').startsWith('ja')) || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP'; u.rate = 0.8;
+  if (jaVoice) u.voice = jaVoice;
+  speechSynthesis.speak(u);
+}
+
+// ── 테스트 기록 (이 브라우저 안에 저장) ──
+const TEST_LEN = 20;
+const STAGE_NAMES = ['1단계 글자', '2단계 단어', '3단계 문장'];
+let canSave = true, hist = [];
+try { hist = JSON.parse(localStorage.getItem('jpHistory') || '[]'); } catch (e) { canSave = false; }
+function saveHistory() { try { localStorage.setItem('jpHistory', JSON.stringify(hist)); } catch (e) { canSave = false; } }
+function fmtDate(t) { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+const pct = s => Math.round(s.right / s.items.length * 100);
+
+function finishRun(st, stage, extra) {
+  const no = hist.filter(h => h.stage === stage).length + 1;
+  const sess = { id: Date.now(), stage, no, extra, date: Date.now(), items: st.run, right: st.run.filter(x => x.ok).length };
+  hist.push(sess); saveHistory();
+  st.run = []; st.done = sess; st.q = null;
+}
+function progressHTML(st) {
+  return `<div class="score">${st.run.length} / ${TEST_LEN} 문제 · ${st.run.filter(x => x.ok).length}개 맞힘</div>`;
+}
+function sessionHTML(s) {
+  return `<div class="card result"><div class="sub">${STAGE_NAMES[s.stage]}${s.extra ? ' · ' + s.extra : ''} · ${fmtDate(s.date)}</div>
+    <div class="rtitle">${s.no}회차</div><div class="rscore">${s.right} / ${s.items.length} <small>(${pct(s)}%)</small></div></div>
+    <div class="list">` + s.items.map(x => `<div class="li ${x.ok ? '' : 'bad'}"><span class="mark">${x.ok ? '○' : '✕'}</span>
+      <div><div class="lq">${x.q}</div><div class="la">${x.ok ? x.ans : `내 답: ${x.mine}<br>정답: <b>${x.ans}</b>`}</div></div></div>`).join('') + `</div>`;
+}
+function doneHTML(st, key) {
+  return sessionHTML(st.done) + `<div class="row"><button class="main" onclick="${key}.done=null;render()">다음 회차 시작</button></div>`;
+}
+
+// ── 사이드바 ──
+let viewing = null;
+function renderSide() {
+  const list = [...hist].reverse();
+  document.getElementById('side').innerHTML = `<div class="side-h">테스트 기록</div>` +
+    (canSave ? '' : `<div class="side-warn">이 브라우저에서는 기록이 저장되지 않아요. 크롬이나 삼성인터넷으로 열어주세요.</div>`) +
+    (list.length ? list.map(s => `<button class="side-item ${viewing === s.id ? 'on' : ''}" onclick="openSession(${s.id})">
+        <b>${STAGE_NAMES[s.stage]} ${s.no}회차</b><span>${fmtDate(s.date)} · ${s.right}/${s.items.length} (${pct(s)}%)</span></button>`).join('') +
+        `<button class="side-clear" onclick="clearHistory()">기록 전체 삭제</button>`
+      : `<div class="side-empty">아직 기록이 없어요.<br>테스트 ${TEST_LEN}문제를 끝까지 풀면 여기에 쌓여요.</div>`);
+}
+function toggleSide(open) { document.body.classList.toggle('side-open', open); }
+function openSession(id) { viewing = id; toggleSide(false); render(); window.scrollTo(0, 0); }
+function clearHistory() {
+  if (!confirm('테스트 기록을 모두 지울까요?')) return;
+  hist = []; saveHistory(); viewing = null; render();
+}
+
+// ── 공통 ──
+const TABS = ['1단계 글자', '2단계 단어', '3단계 문장'];
+let tab = 0;
+const s1 = { script: 'h', mode: 'quiz', q: null, run: [], done: null };
+const s2 = { mode: 'quiz', list: [...WORDS], i: 0, show: false, q: null, run: [], done: null };
+const s3 = { mode: 'quiz', list: [...SENTENCES], i: 0, show: false, q: null, run: [], done: null };
+const $app = document.getElementById('app');
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rand = a => a[Math.floor(Math.random() * a.length)];
+function makeChoices(answer, candidates) {
+  const others = [...new Set(shuffle([...candidates]))].filter(c => c !== answer).slice(0, 3);
+  return shuffle([answer, ...others]);
+}
+function choicesHTML(q, fn, oneCol) {
+  return `<div class="choices ${oneCol ? 'one' : ''}">` + q.choices.map((c, i) => {
+    let cls = '';
+    if (q.picked !== null) { if (c === q.answer) cls = 'right'; else if (i === q.picked) cls = 'wrong'; }
+    return `<button class="${cls}" onclick="${fn}(${i})">${c}</button>`;
+  }).join('') + `</div>`;
+}
+function seg(items, cur, fn) {
+  return `<div class="seg">` + items.map(([v, t]) =>
+    `<button class="${v === cur ? 'on' : ''}" onclick="${fn}('${v}')">${t}</button>`).join('') + `</div>`;
+}
+
+function render() {
+  document.getElementById('nav').innerHTML = `<button class="menu" onclick="toggleSide(true)">☰</button>` + TABS.map((t, i) =>
+    `<button class="${viewing === null && i === tab ? 'on' : ''}" onclick="tab=${i};viewing=null;render()">${t}</button>`).join('');
+  const sess = viewing !== null && hist.find(h => h.id === viewing);
+  if (!sess) viewing = null;
+  renderSide();
+  if (sess) { $app.innerHTML = sessionHTML(sess) + `<div class="row"><button class="main" onclick="viewing=null;render()">돌아가기</button></div>`; return; }
+  [renderStage1, renderStage2, renderStage3][tab]();
+}
+
+// ── 1단계: 글자 보고 발음 맞히기 (전체에서 무작위) ──
+const SCRIPT_NAMES = { h: '히라가나', k: '가타카나', m: '섞어서' };
+function renderStage1() {
+  const st = s1;
+  let html = seg([['h','히라가나'],['k','가타카나'],['m','섞어서']], st.script, 'setScript') +
+             seg([['quiz','테스트'],['table','글자표 보기']], st.mode, 'setMode1');
+
+  if (st.mode === 'table') {
+    const cellChar = h => st.script === 'm' ? `${h} ${toKata(h)}` : st.script === 'k' ? toKata(h) : h;
+    for (const sec of Object.keys(KANA)) {
+      html += `<h4>${sec}</h4>` + ROWS.filter(r => r.sec === sec).map(r => `<div class="grid">` + r.items.map(it =>
+        `<div class="cell" onclick="speak('${it.h}')"><b>${cellChar(it.h)}</b><span>${it.ko} · ${it.ro}</span></div>`).join('') + `</div>`).join('');
+    }
+    html += `<div class="tip">글자를 누르면 발음이 나와요.<br>
+      · <b>ん ン</b>은 뒤 글자에 따라 ㄴ/ㅁ/ㅇ 받침처럼 소리 나요.<br>
+      · 작은 <b>っ ッ</b>는 다음 자음을 받침처럼 끊어 읽어요 (がっこう 각코-).<br>
+      · <b>ー</b>는 앞 소리를 길게 늘여요 (コーヒー 코-히-).</div>`;
+  } else if (st.done) {
+    html += doneHTML(st, 's1');
+  } else {
+    if (!st.q) newQ1();
+    const q = st.q;
+    html += `<div class="card"><div class="big">${q.char}</div><div class="ask">이 글자의 발음은?</div>` +
+      (q.picked !== null ? `<button class="play" onclick="speak('${q.char}')">🔊 다시 듣기</button>` : '') + `</div>` +
+      choicesHTML(q, 'pick1');
+    if (q.picked !== null && q.choices[q.picked] !== q.answer)
+      html += `<div class="row"><button class="main" onclick="next1()">${st.run.length >= TEST_LEN ? '결과 보기' : '다음 문제'}</button></div>`;
+    html += progressHTML(st);
+  }
+  $app.innerHTML = html;
+}
+const kanaLabel = it => `${it.ko} (${it.ro})`;
+function newQ1() {
+  let item; do { item = rand(ALL_KANA); } while (s1.q && item === s1.q.item);
+  const kata = s1.script === 'k' || (s1.script === 'm' && Math.random() < 0.5);
+  s1.q = { item, char: kata ? toKata(item.h) : item.h, answer: kanaLabel(item), picked: null,
+           choices: makeChoices(kanaLabel(item), ALL_KANA.map(kanaLabel)) };
+}
+function pick1(i) {
+  const q = s1.q;
+  if (q.picked !== null) return;
+  q.picked = i;
+  const ok = q.choices[i] === q.answer;
+  s1.run.push({ q: q.char, mine: q.choices[i], ans: q.answer, ok });
+  speak(q.char);
+  render();
+  if (ok) setTimeout(() => { if (s1.q === q) next1(); }, 900);
+}
+function next1() {
+  if (s1.run.length >= TEST_LEN) finishRun(s1, 0, SCRIPT_NAMES[s1.script]); else newQ1();
+  render();
+}
+// 글자 종류를 바꾸면 새 회차로 시작
+function setScript(v) { if (v !== s1.script) { s1.script = v; s1.run = []; s1.q = null; } render(); }
+function setMode1(v) { s1.mode = v; render(); }
+
+// ── 2단계: 단어 발음 → 뜻 맞히기 ──
+function renderStage2() {
+  let html = seg([['quiz','테스트'],['list','단어장 보기']], s2.mode, 'setMode2');
+  if (s2.mode === 'list') { $app.innerHTML = html + cardHTML(s2); return; }
+  if (s2.done) { $app.innerHTML = html + doneHTML(s2, 's2'); return; }
+  if (!s2.q) newQ2();
+  const q = s2.q, [ja, kanji, ko] = q.item;
+  html += `<div class="card"><div class="ja">${ja}</div>`;
+  if (q.step === 0) {
+    html += `<div class="ask">① 발음은?</div>`;
+    if (q.picked !== null) html += `<button class="play" onclick="speak('${ja}')">🔊 다시 듣기</button>`;
+  } else {
+    html += `<div class="ans"><span class="ko">${ko}</span>${kanji ? ` · ${kanji}` : ''}</div>
+      <button class="play" onclick="speak('${ja}')">🔊 다시 듣기</button><div class="ask">② 뜻은?</div>`;
+  }
+  html += `</div>` + choicesHTML(q, 'pick2');
+  if (q.picked !== null)
+    html += `<div class="row"><button class="main" onclick="${q.step === 0 ? 'toMeaning()' : 'next2()'}">${
+      q.step === 0 ? '② 뜻 맞히기 →' : s2.run.length >= TEST_LEN ? '결과 보기' : '다음 단어'}</button></div>`;
+  html += progressHTML(s2);
+  $app.innerHTML = html;
+}
+function newQ2() {
+  let item; do { item = rand(WORDS); } while (s2.q && item === s2.q.item);
+  s2.q = { item, step: 0, picked: null, answer: item[2], choices: makeChoices(item[2], WORDS.map(w => w[2])) };
+}
+function toMeaning() {
+  const q = s2.q;
+  Object.assign(q, { step: 1, picked: null, answer: q.item[3], choices: makeChoices(q.item[3], WORDS.map(w => w[3])) });
+  render();
+}
+function pick2(i) {
+  const q = s2.q;
+  if (q.picked !== null) return;
+  q.picked = i;
+  const ok = q.choices[i] === q.answer;
+  s2.run.push({ q: `${q.item[0]} (${q.step === 0 ? '발음' : '뜻'})`, mine: q.choices[i], ans: q.answer, ok });
+  if (q.step === 0) speak(q.item[0]);
+  render();
+}
+function next2() {
+  if (s2.run.length >= TEST_LEN) finishRun(s2, 1); else newQ2();
+  render();
+}
+function setMode2(v) { s2.mode = v; render(); }
+
+// ── 3단계: 문장 듣고 뜻 맞히기 ──
+function renderStage3() {
+  let html = seg([['quiz','테스트'],['list','문장 카드 보기']], s3.mode, 'setMode3');
+  if (s3.mode === 'list') { $app.innerHTML = html + cardHTML(s3); return; }
+  if (s3.done) { $app.innerHTML = html + doneHTML(s3, 's3'); return; }
+  if (!s3.q) newQ3();
+  const q = s3.q, [ja, , ko, , note] = q.item;
+  html += `<div class="card"><div class="ja">${ja}</div>
+    <button class="play" onclick="speak('${ja}')">🔊 다시 듣기</button>` +
+    (q.picked !== null ? `<div class="ans"><span class="ko">${ko}</span>${note ? `<div class="note">${note}</div>` : ''}</div>`
+                       : `<div class="ask">무슨 뜻일까요?</div>`) +
+    `</div>` + choicesHTML(q, 'pick3', true);
+  if (q.picked !== null)
+    html += `<div class="row"><button class="main" onclick="next3()">${s3.run.length >= TEST_LEN ? '결과 보기' : '다음 문장'}</button></div>`;
+  html += progressHTML(s3);
+  $app.innerHTML = html;
+}
+function newQ3() {
+  let item; do { item = rand(SENTENCES); } while (s3.q && item === s3.q.item);
+  s3.q = { item, picked: null, answer: item[3], choices: makeChoices(item[3], SENTENCES.map(s => s[3])) };
+  speak(item[0]);
+}
+function pick3(i) {
+  const q = s3.q;
+  if (q.picked !== null) return;
+  q.picked = i;
+  const ok = q.choices[i] === q.answer;
+  s3.run.push({ q: q.item[0], mine: q.choices[i], ans: q.answer, ok });
+  render();
+}
+function next3() {
+  if (s3.run.length >= TEST_LEN) finishRun(s3, 2); else newQ3();
+  render();
+}
+function setMode3(v) { s3.mode = v; render(); }
+
+// ── 단어장 / 문장 카드 보기 ──
+function cardHTML(st) {
+  const [ja, kanji, ko, mean, note] = st.list[st.i];
+  const key = st === s2 ? 's2' : 's3';
+  return `<div class="card" onclick="flip(${key})">
+      <div class="ja">${ja}</div>${kanji ? `<div class="sub">${kanji}</div>` : ''}
+      ${st.show ? `<div class="ans"><div class="ko">${ko}</div><div>${mean}</div>${note ? `<div class="note">${note}</div>` : ''}</div>`
+                : `<div class="hint">눌러서 발음·뜻 보기</div>`}
+    </div>
+    <div class="row"><button onclick="speak('${ja}')">🔊 듣기</button><button onclick="shuffleCards(${key})">섞기</button></div>
+    <div class="row"><button onclick="move(${key},-1)">이전</button><button class="main" onclick="move(${key},1)">다음</button></div>
+    <div class="score">${st.i + 1} / ${st.list.length}</div>`;
+}
+function flip(st) { st.show = !st.show; if (st.show) speak(st.list[st.i][0]); render(); }
+function move(st, d) { st.i = (st.i + d + st.list.length) % st.list.length; st.show = false; render(); }
+function shuffleCards(st) { shuffle(st.list); st.i = 0; st.show = false; render(); }
+
+render();
+</script>
+</body>
+</html>
